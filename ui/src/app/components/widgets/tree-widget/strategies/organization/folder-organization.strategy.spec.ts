@@ -285,4 +285,23 @@ describe('FolderOrganizationStrategy', () => {
     expect(result[0].children?.[0].name).toBe('describe1');
     expect(result[0].children?.[0].children?.[0].name).toBe('test1');
   });
+
+  it('should assign auto_stories icon to gherkin feature files', () => {
+    const tests: Test[] = [
+      {
+        name: 'Addition of two numbers',
+        file: 'features/calculator.feature',
+        path: ['Calculator'],
+        executions: [{ timestamp: '2023-01-01T00:00:00Z', status: 'PASSED', durationMs: 100 }],
+      },
+    ];
+
+    const result = strategy.buildTree(tests);
+
+    expect(result).toHaveLength(1);
+    expect(result[0].name).toBe('calculator.feature');
+    expect(result[0].icon).toBe('auto_stories');
+    expect(result[0].children?.[0].name).toBe('Calculator');
+    expect(result[0].children?.[0].children?.[0].name).toBe('Addition of two numbers');
+  });
 });

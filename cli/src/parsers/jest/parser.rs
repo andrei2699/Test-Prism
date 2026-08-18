@@ -1,3 +1,4 @@
+use crate::parsers::gherkin::GherkinExtractor;
 use crate::parsers::jest::models::JestReport;
 use crate::test_models::{Test, TestStatus, TestSuite};
 use crate::test_parser::TestParser;
@@ -35,15 +36,44 @@ impl TestParser for JestParser {
                             _ => TestStatus::Skipped(String::new()),
                         };
 
+                        let (name, ancestor_titles) = if GherkinExtractor::is_gherkin(
+                            Some(&file_name),
+                            None,
+                            None,
+                            Some(&assertion.title),
+                            assertion.console_output.as_deref(),
+                        ) {
+                            let metadata = GherkinExtractor::extract_metadata(
+                                "",
+                                "",
+                                &assertion.title,
+                                &assertion.ancestor_titles,
+                                Some(&file_name),
+                                None,
+                                assertion.console_output.as_deref(),
+                            );
+                            let ancestors: Vec<String> = metadata
+                                .path
+                                .into_iter()
+                                .filter(|s| s != &metadata.scenario_name && !s.is_empty())
+                                .collect();
+                            (metadata.scenario_name, ancestors)
+                        } else {
+                            (
+                                assertion.title,
+                                assertion
+                                    .ancestor_titles
+                                    .into_iter()
+                                    .filter(|s| !s.is_empty())
+                                    .collect(),
+                            )
+                        };
+
                         Test {
-                            name: assertion.title,
+                            name,
                             time: assertion.duration.unwrap_or(0) as f64 / 1000.0,
                             status,
-                            ancestor_titles: assertion
-                                .ancestor_titles
-                                .into_iter()
-                                .filter(|s| !s.is_empty())
-                                .collect(),
+                            ancestor_titles,
                             console_output: assertion.console_output,
                         }
                     })

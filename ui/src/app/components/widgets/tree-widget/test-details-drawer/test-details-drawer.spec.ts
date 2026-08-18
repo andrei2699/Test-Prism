@@ -59,6 +59,20 @@ describe('TestDetailsDrawer', () => {
     expect(element.textContent).toContain('path › to › test1');
   });
 
+  it('should display feature file when present', () => {
+    const testWithFeatureFile: Test = {
+      name: 'Addition of two numbers',
+      file: 'features/calculator.feature',
+      path: ['Calculator'],
+      executions: [{ timestamp: '2023-01-01T00:00:00Z', status: 'PASSED', durationMs: 100 }],
+    };
+    fixture.componentRef.setInput('test', testWithFeatureFile);
+    fixture.detectChanges();
+
+    const element = fixture.nativeElement;
+    expect(element.textContent).toContain('features/calculator.feature');
+  });
+
   it('should display last execution status with correct color', () => {
     const element = fixture.nativeElement;
     const statusElement = element.querySelector('.value[style*="color: red"]');

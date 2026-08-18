@@ -1,0 +1,36 @@
+{
+  "version": 2,
+  "timestamp": "2025-01-06T15:34:21.123Z",
+  "tests": [
+    {
+      "name": "Addition of two numbers",
+      "file": "features/calculator.feature",
+      "path": [
+        "Calculator"
+      ],
+      "executions": [
+        {
+          "timestamp": "2025-01-06T15:34:21.123Z",
+          "status": "PASSED",
+          "durationMs": 52,
+          "consoleOutput": "Scenario: Addition of two numbers\n  Given I have a calculator\n  When I add 5 and 7\n  Then the result should be 12"
+        }
+      ]
+    },
+    {
+      "name": "Subtraction of two numbers",
+      "file": "features/calculator.feature",
+      "path": [
+        "Calculator"
+      ],
+      "executions": [
+        {
+          "timestamp": "2025-01-06T15:34:21.123Z",
+          "status": "PASSED",
+          "durationMs": 21,
+          "consoleOutput": "Scenario: Subtraction of two numbers\n  Given I have a calculator\n  When I subtract 3 from 10\n  Then the result should be 7"
+        }
+      ]
+    }
+  ]
+}

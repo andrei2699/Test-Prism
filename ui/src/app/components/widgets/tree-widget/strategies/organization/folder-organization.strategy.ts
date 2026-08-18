@@ -22,7 +22,7 @@ export class FolderOrganizationStrategy extends BaseTreeOrganizationStrategy {
         if (!fileNode) {
           const fileName = test.file.split(/[/\\]/).pop() || test.file;
           fileNode = this.createGroupNode(currentPath, fileName);
-          fileNode.icon = 'description';
+          fileNode.icon = test.file.endsWith('.feature') ? 'auto_stories' : 'description';
           nodeMap.set(currentPath, fileNode);
           rootNodes.push(fileNode);
         }

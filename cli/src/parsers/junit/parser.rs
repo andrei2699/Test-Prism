@@ -1,3 +1,4 @@
+use crate::parsers::gherkin::GherkinExtractor;
 use crate::parsers::junit::models::{JunitRoot, JunitTestCase, JunitTestSuite};
 use crate::test_models::{Test, TestStatus, TestSuite};
 use crate::test_parser::TestParser;
@@ -29,15 +30,19 @@ impl JunitParser {
         suites
             .into_iter()
             .map(|junit_suite| {
+                let suite_file = Self::resolve_suite_file(&junit_suite);
+                let suite_name = GherkinExtractor::extract_feature_name(&junit_suite.name)
+                    .unwrap_or(junit_suite.name);
+
                 let tests = junit_suite
                     .test_cases
                     .into_iter()
-                    .map(|case| Self::convert_to_test(case))
+                    .map(|case| Self::convert_to_test(case, &suite_name, suite_file.as_deref()))
                     .collect();
 
                 TestSuite {
-                    name: junit_suite.name,
-                    file: None,
+                    name: suite_name,
+                    file: suite_file,
                     duration: junit_suite.time,
                     timestamp: junit_suite.timestamp,
                     tests,
@@ -46,7 +51,33 @@ impl JunitParser {
             .collect()
     }
 
-    fn convert_to_test(case: JunitTestCase) -> Test {
+    fn resolve_suite_file(suite: &JunitTestSuite) -> Option<String> {
+        if let Some(ref file) = suite.file {
+            if let Some(feature_file) = GherkinExtractor::extract_file_path(file) {
+                return Some(feature_file);
+            }
+            return Some(clean_file_path(file));
+        }
+
+        if let Some(feature_file) = GherkinExtractor::extract_file_path(&suite.name) {
+            return Some(feature_file);
+        }
+
+        for case in &suite.test_cases {
+            if let Some(ref file) = case.file {
+                if let Some(feature_file) = GherkinExtractor::extract_file_path(file) {
+                    return Some(feature_file);
+                }
+            }
+            if let Some(feature_file) = GherkinExtractor::extract_file_path(&case.classname) {
+                return Some(feature_file);
+            }
+        }
+
+        None
+    }
+
+    fn convert_to_test(case: JunitTestCase, suite_name: &str, suite_file: Option<&str>) -> Test {
         let status = if let Some(failure) = case.failure {
             TestStatus::Failed(failure.message)
         } else if let Some(error) = case.error {
@@ -59,14 +90,48 @@ impl JunitParser {
 
         let console_output = build_console_output(case.system_out, case.system_err);
 
+        let (name, ancestor_titles) = if GherkinExtractor::is_gherkin(
+            suite_file,
+            Some(&case.classname),
+            Some(suite_name),
+            Some(&case.name),
+            console_output.as_deref(),
+        ) {
+            let metadata = GherkinExtractor::extract_metadata(
+                suite_name,
+                &case.classname,
+                &case.name,
+                &[],
+                suite_file,
+                case.file.as_deref(),
+                console_output.as_deref(),
+            );
+            let mut ancestors = Vec::new();
+            if let Some(rule) = metadata.rule_name {
+                ancestors.push(rule);
+            }
+            (metadata.scenario_name, ancestors)
+        } else {
+            (case.name, Vec::new())
+        };
+
         Test {
-            name: case.name,
+            name,
             time: case.time,
             status,
-            ancestor_titles: Vec::new(),
+            ancestor_titles,
             console_output,
         }
     }
+}
+
+fn clean_file_path(path: &str) -> String {
+    let cleaned = path.trim();
+    let without_prefix = cleaned
+        .strip_prefix("classpath:")
+        .or_else(|| cleaned.strip_prefix("file:"))
+        .unwrap_or(cleaned);
+    without_prefix.replace('\\', "/")
 }
 
 fn build_console_output(system_out: Option<String>, system_err: Option<String>) -> Option<String> {
@@ -492,5 +557,68 @@ mod tests {
         let file = create_temp_xml_file(xml_content);
         let result = JunitParser.parse(file.path()).unwrap();
         assert_eq!(result[0].tests[0].console_output, None);
+    }
+
+    #[test]
+    fn test_suite_with_cucumber_classpath_feature_resolves_file_and_clean_scenario_name() {
+        // Arrange
+        let xml_content = r#"
+            <testsuite name="Calculator" tests="2" failures="0" errors="0" skipped="0" time="0.085" timestamp="2025-01-06T15:34:21.123Z">
+                <testcase name="Addition of two numbers" classname="classpath:features/calculator.feature" time="0.052">
+                    <system-out><![CDATA[Scenario: Addition of two numbers
+Given I have a calculator
+When I add 5 and 7
+Then the result should be 12]]></system-out>
+                </testcase>
+                <testcase name="Scenario: Subtraction of two numbers" classname="classpath:features/calculator.feature" time="0.021">
+                    <system-out><![CDATA[Scenario: Subtraction of two numbers
+Given I have a calculator
+When I subtract 3 from 10
+Then the result should be 7]]></system-out>
+                </testcase>
+            </testsuite>
+        "#;
+        let file = create_temp_xml_file(xml_content);
+
+        // Act
+        let result = JunitParser.parse(file.path()).unwrap();
+
+        // Assert
+        assert_eq!(result.len(), 1);
+        let suite = &result[0];
+        assert_eq!(suite.name, "Calculator");
+        assert_eq!(suite.file, Some("features/calculator.feature".to_string()));
+        assert_eq!(suite.tests.len(), 2);
+        assert_eq!(suite.tests[0].name, "Addition of two numbers");
+        assert_eq!(suite.tests[0].time, 0.052);
+        assert_eq!(suite.tests[0].status, TestStatus::Passed);
+        assert!(suite.tests[0].console_output.as_ref().unwrap().contains("Given I have a calculator"));
+
+        assert_eq!(suite.tests[1].name, "Subtraction of two numbers");
+        assert_eq!(suite.tests[1].time, 0.021);
+    }
+
+    #[test]
+    fn test_suite_with_feature_in_suite_name_and_file_attribute() {
+        // Arrange
+        let xml_content = r#"
+            <testsuite name="features/user_login.feature" file="src/test/resources/features/user_login.feature" tests="1" failures="1" errors="0" skipped="0" time="0.123" timestamp="2025-01-06T15:34:21.123Z">
+                <testcase name="Failed login" classname="features/user_login.feature" time="0.123">
+                    <failure message="Invalid credentials"/>
+                </testcase>
+            </testsuite>
+        "#;
+        let file = create_temp_xml_file(xml_content);
+
+        // Act
+        let result = JunitParser.parse(file.path()).unwrap();
+
+        // Assert
+        assert_eq!(result.len(), 1);
+        let suite = &result[0];
+        assert_eq!(suite.file, Some("src/test/resources/features/user_login.feature".to_string()));
+        assert_eq!(suite.tests.len(), 1);
+        assert_eq!(suite.tests[0].name, "Failed login");
+        assert_eq!(suite.tests[0].status, TestStatus::Failed("Invalid credentials".to_string()));
     }
 }

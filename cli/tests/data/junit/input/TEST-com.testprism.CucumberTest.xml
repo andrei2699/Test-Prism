@@ -1,0 +1,15 @@
+<testsuite name="Calculator" tests="2" skipped="0" failures="0" errors="0" timestamp="2025-01-06T15:34:21.123Z" hostname="localhost" time="0.073">
+  <properties/>
+  <testcase name="Addition of two numbers" classname="classpath:features/calculator.feature" time="0.052">
+    <system-out><![CDATA[Scenario: Addition of two numbers
+  Given I have a calculator
+  When I add 5 and 7
+  Then the result should be 12]]></system-out>
+  </testcase>
+  <testcase name="Subtraction of two numbers" classname="classpath:features/calculator.feature" time="0.021">
+    <system-out><![CDATA[Scenario: Subtraction of two numbers
+  Given I have a calculator
+  When I subtract 3 from 10
+  Then the result should be 7]]></system-out>
+  </testcase>
+</testsuite>

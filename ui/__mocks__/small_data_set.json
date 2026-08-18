@@ -126,6 +126,40 @@
         }
       ],
       "tags": ["end-to-end", "payment"]
+    },
+    {
+      "name": "Addition of two numbers",
+      "file": "features/calculator.feature",
+      "path": [
+        "Calculator",
+        "Arithmetic operations"
+      ],
+      "executions": [
+        {
+          "timestamp": "2026-01-08T10:53:03.326Z",
+          "status": "PASSED",
+          "durationMs": 52,
+          "consoleOutput": "Feature: Calculator\n\n  Rule: Arithmetic operations\n\n  Background:\n    Given I have a calculator\n\n  Scenario: Addition of two numbers\n    When I add 5 and 7\n    Then the result should be 12"
+        }
+      ],
+      "tags": ["@smoke", "calculator"]
+    },
+    {
+      "name": "Calculate discounts based on membership tier",
+      "file": "features/checkout.feature",
+      "path": [
+        "Checkout",
+        "Discount Rules"
+      ],
+      "executions": [
+        {
+          "timestamp": "2026-01-08T10:53:03.326Z",
+          "status": "PASSED",
+          "durationMs": 115,
+          "consoleOutput": "Feature: Checkout\n\n  Rule: Discount Rules\n\n  Scenario Outline: Calculate discounts based on membership tier\n    Given user is a <tier> member\n    When purchasing items totaling <amount>\n    Then discount applied should be <discount>\n\n  Examples:\n    | tier     | amount | discount |\n    | Gold     | 100    | 20       |\n    | Silver   | 100    | 10       |\n    | Standard | 100    | 0        |"
+        }
+      ],
+      "tags": ["@regression", "checkout", "discounts"]
     }
   ]
 }

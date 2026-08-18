@@ -20,6 +20,8 @@ pub struct JunitTestSuites {
 pub struct JunitTestSuite {
     #[serde(rename = "@name")]
     pub name: String,
+    #[serde(rename = "@file", default)]
+    pub file: Option<String>,
     #[serde(rename = "@tests")]
     pub tests: u64,
     #[serde(rename = "@failures")]
@@ -44,6 +46,8 @@ pub struct JunitTestCase {
     pub name: String,
     #[serde(rename = "@classname")]
     pub classname: String,
+    #[serde(rename = "@file", default)]
+    pub file: Option<String>,
     #[serde(rename = "@time")]
     pub time: f64,
     #[serde(rename = "failure", default)]
