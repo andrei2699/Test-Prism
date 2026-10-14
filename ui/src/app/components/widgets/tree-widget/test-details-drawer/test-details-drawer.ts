@@ -1,4 +1,4 @@
-﻿import { Component, computed, inject, input, output, signal } from '@angular/core';
+import { Component, computed, inject, input, output, signal } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatChipsModule } from '@angular/material/chips';
@@ -9,6 +9,7 @@ import { HumanizeDurationPipe } from '../../../../pipes/humanize-duration.pipe';
 import { TestColors } from '../../../../types/Layout';
 import { getLastExecution } from '../../../../utils/testExecutionUtils';
 import { getPathParts } from '../../../../utils/pathUtils';
+import { isGherkinTest, hasGherkinSteps, parseGherkinSteps, GherkinStepItem } from '../../../../utils/gherkinUtils';
 import { ConsoleOutputDialog } from './console-output-dialog/console-output-dialog';
 
 @Component({
@@ -23,6 +24,8 @@ export class TestDetailsDrawer {
   test = input.required<Test>();
   colors = input.required<TestColors>();
   close = output<void>();
+
+  isGherkin = computed<boolean>(() => isGherkinTest(this.test()));
 
   lastExecution = computed(() => getLastExecution(this.test()));
 
@@ -62,6 +65,14 @@ export class TestDetailsDrawer {
       }
       return next;
     });
+  }
+
+  hasSteps(execution: TestExecution): boolean {
+    return hasGherkinSteps(execution.consoleOutput);
+  }
+
+  getExecutionGherkinSteps(execution: TestExecution): GherkinStepItem[] {
+    return parseGherkinSteps(execution.consoleOutput);
   }
 
   openConsoleOutputDialog(execution: TestExecution): void {

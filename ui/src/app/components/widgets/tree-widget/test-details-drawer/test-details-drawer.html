@@ -6,6 +6,16 @@
 </div>
 
 <div class="drawer-content">
+  @if (isGherkin()) {
+    <div class="gherkin-banner">
+      <mat-icon class="gherkin-banner-icon">auto_stories</mat-icon>
+      <div class="gherkin-banner-content">
+        <span class="gherkin-banner-title">Gherkin BDD Scenario</span>
+        <span class="gherkin-banner-subtitle">Behavior-Driven Development</span>
+      </div>
+    </div>
+  }
+
   <div class="detail-row">
     <span class="label">Name:</span>
     <span class="value">{{ test().name }}</span>
@@ -89,7 +99,35 @@
           @if (execution.consoleOutput && isConsoleOutputExpanded(execution.timestamp)) {
             <tr class="console-output-row">
               <td colspan="4">
-                <pre class="console-output">{{ execution.consoleOutput }}</pre>
+                @if (hasSteps(execution)) {
+                  <div class="gherkin-steps-wrapper">
+                    <div class="gherkin-steps-list">
+                      @for (step of getExecutionGherkinSteps(execution); track $index) {
+                        @if (step.isHeader) {
+                          <div class="gherkin-header-line">{{ step.keyword }}: {{ step.text }}</div>
+                        } @else if (step.isTable) {
+                          <div class="gherkin-table-line">
+                            @for (cell of step.tableCells; track $index) {
+                              <span class="gherkin-cell">{{ cell }}</span>
+                            }
+                          </div>
+                        } @else if (step.keyword) {
+                          <div class="gherkin-step-row">
+                            <span class="gherkin-step-kw" [attr.data-kw]="step.keyword">{{ step.keyword }}</span>
+                            <span class="gherkin-step-text">{{ step.text }}</span>
+                            @if (step.status) {
+                              <span class="gherkin-step-badge" [style.color]="colors()[step.status]">{{ step.status }}</span>
+                            }
+                          </div>
+                        } @else {
+                          <div class="gherkin-other-line">{{ step.text }}</div>
+                        }
+                      }
+                    </div>
+                  </div>
+                } @else {
+                  <pre class="console-output">{{ execution.consoleOutput }}</pre>
+                }
               </td>
             </tr>
           }

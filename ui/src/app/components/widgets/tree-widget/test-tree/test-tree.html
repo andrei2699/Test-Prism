@@ -18,6 +18,9 @@
         {{ getIcon(node) }}
       </mat-icon>
       <span class="node-label">{{ node.name }}</span>
+      @if (isGherkin(node)) {
+        <span class="gherkin-badge">Scenario</span>
+      }
       @if (node.test) {
         <span class="node-duration" [matTooltip]="getLastExecutionMilliseconds(node) + 'ms'">
           ({{ getLastExecutionMilliseconds(node) | humanizeDuration }})
@@ -39,6 +42,11 @@
         {{ getIcon(node) }}
       </mat-icon>
       <span class="node-label">{{ node.name }}</span>
+      @if (isFeatureNode(node)) {
+        <span class="feature-badge">Feature</span>
+      } @else if (isRuleNode(node)) {
+        <span class="rule-badge">Rule</span>
+      }
       @if (node.testCount !== undefined) {
         <app-test-count-display
           [colors]="colors()"

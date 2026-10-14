@@ -799,5 +799,33 @@ describe('TestTree Component', () => {
       expect(newExpandableNode).toBeDefined();
       expect(tree.isExpanded(newExpandableNode!)).toBe(true);
     });
+
+    it('should render Gherkin scenario badge for Gherkin test nodes', () => {
+      const gherkinNodes: TestTreeNode[] = [
+        {
+          id: 'features/calculator.feature',
+          name: 'calculator.feature',
+          children: [
+            {
+              id: 'test1',
+              name: 'Addition of two numbers',
+              test: {
+                name: 'Addition of two numbers',
+                file: 'features/calculator.feature',
+                path: ['Calculator'],
+                executions: [{ timestamp: '2023-01-01T00:00:00Z', status: 'PASSED', durationMs: 100 }],
+              },
+            },
+          ],
+        },
+      ];
+      const mockStrategy = createMockTreeOrganizationStrategy(gherkinNodes);
+      fixture.componentRef.setInput('strategy', mockStrategy);
+      fixture.detectChanges();
+
+      const featureBadge = fixture.nativeElement.querySelector('.feature-badge');
+      expect(featureBadge).toBeTruthy();
+      expect(featureBadge.textContent).toContain('Feature');
+    });
   });
 });

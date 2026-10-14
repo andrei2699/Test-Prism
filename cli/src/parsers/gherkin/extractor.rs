@@ -19,6 +19,12 @@ impl GherkinExtractor {
         if suite_name.map_or(false, Self::is_feature_path) {
             return true;
         }
+        if classname.map_or(false, Self::is_cucumber_identifier) {
+            return true;
+        }
+        if suite_name.map_or(false, Self::is_cucumber_identifier) {
+            return true;
+        }
         if test_name.map_or(false, Self::has_gherkin_keywords) {
             return true;
         }
@@ -35,6 +41,11 @@ impl GherkinExtractor {
         path.contains(".feature")
     }
 
+    pub fn is_cucumber_identifier(s: &str) -> bool {
+        let lower = s.to_lowercase();
+        lower.contains("cucumber") || lower.contains("gherkin")
+    }
+
     pub fn extract_file_path(path_or_classname: &str) -> Option<String> {
         let cleaned = path_or_classname.trim();
         let without_prefix = cleaned
@@ -44,10 +55,24 @@ impl GherkinExtractor {
         let normalized = without_prefix.replace('\\', "/");
         if let Some(idx) = normalized.find(".feature") {
             let file_part = &normalized[..idx + 8];
-            Some(file_part.trim_start_matches('/').to_string())
-        } else {
-            None
+            return Some(file_part.trim_start_matches('/').to_string());
         }
+
+        if Self::is_cucumber_identifier(&normalized) {
+            let simple_name = normalized.split('.').last().unwrap_or(&normalized);
+            let feature_name = if let Some(stripped) = simple_name.strip_suffix("Test") {
+                if stripped.is_empty() {
+                    "cucumber"
+                } else {
+                    stripped
+                }
+            } else {
+                simple_name
+            };
+            return Some(format!("features/{}.feature", feature_name.to_lowercase()));
+        }
+
+        None
     }
 
     pub fn clean_scenario_name(name: &str) -> String {

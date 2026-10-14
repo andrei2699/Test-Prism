@@ -39,3 +39,38 @@
 .selected:hover {
   background-color: rgba(0, 0, 0, 0.12);
 }
+
+.gherkin-badge,
+.feature-badge,
+.rule-badge {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 6px;
+  margin-right: 6px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-size: 0.72em;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  line-height: 1.4;
+  opacity: 0.85;
+}
+
+.gherkin-badge {
+  background-color: var(--mat-sys-tertiary-container, rgba(0, 150, 136, 0.12));
+  color: var(--mat-sys-on-tertiary-container, #00796b);
+  border: 1px solid var(--mat-sys-outline-variant, rgba(0, 150, 136, 0.3));
+}
+
+.feature-badge {
+  background-color: var(--mat-sys-primary-container, rgba(63, 81, 181, 0.12));
+  color: var(--mat-sys-on-primary-container, #3949ab);
+  border: 1px solid var(--mat-sys-outline-variant, rgba(63, 81, 181, 0.3));
+}
+
+.rule-badge {
+  background-color: var(--mat-sys-secondary-container, rgba(156, 39, 176, 0.12));
+  color: var(--mat-sys-on-secondary-container, #7b1fa2);
+  border: 1px solid var(--mat-sys-outline-variant, rgba(156, 39, 176, 0.3));
+}

@@ -134,3 +134,103 @@
   overflow-y: auto;
   border-top: 1px solid #e0e0e0;
 }
+
+.gherkin-banner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--mat-sys-tertiary-container, rgba(0, 150, 136, 0.08));
+  border: 1px solid var(--mat-sys-outline-variant, rgba(0, 150, 136, 0.25));
+  border-radius: 8px;
+  padding: 10px 14px;
+  margin-bottom: 16px;
+}
+
+.gherkin-banner-icon {
+  color: var(--mat-sys-tertiary, #00796b);
+  font-size: 28px;
+  width: 28px;
+  height: 28px;
+}
+
+.gherkin-banner-content {
+  display: flex;
+  flex-direction: column;
+}
+
+.gherkin-banner-title {
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--mat-sys-on-tertiary-container, #004d40);
+}
+
+.gherkin-banner-subtitle {
+  font-size: 0.75rem;
+  color: var(--mat-sys-outline, #555);
+}
+
+.gherkin-steps-wrapper {
+  padding: 10px 14px;
+  background: var(--mat-sys-surface-container-low, #f9f9f9);
+  border-top: 1px solid #e0e0e0;
+  max-height: 240px;
+  overflow-y: auto;
+}
+
+.gherkin-steps-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-family: monospace;
+  font-size: 0.82rem;
+}
+
+.gherkin-header-line {
+  font-weight: 700;
+  color: var(--mat-sys-primary, #3f51b5);
+  margin-top: 4px;
+  margin-bottom: 2px;
+}
+
+.gherkin-step-row {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding-left: 12px;
+}
+
+.gherkin-step-kw {
+  font-weight: 700;
+  color: var(--mat-sys-tertiary, #00796b);
+  min-width: 48px;
+}
+
+.gherkin-step-text {
+  flex: 1;
+  color: var(--mat-sys-on-surface, #222);
+}
+
+.gherkin-step-badge {
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.gherkin-table-line {
+  display: flex;
+  padding-left: 60px;
+  gap: 4px;
+}
+
+.gherkin-cell {
+  border: 1px solid #ddd;
+  padding: 2px 8px;
+  background: white;
+  border-radius: 2px;
+  font-size: 0.78rem;
+}
+
+.gherkin-other-line {
+  padding-left: 12px;
+  color: #666;
+}

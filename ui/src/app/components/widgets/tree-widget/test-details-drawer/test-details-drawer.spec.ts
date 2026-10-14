@@ -214,5 +214,51 @@ describe('TestDetailsDrawer', () => {
       const rows = fixture.nativeElement.querySelectorAll('.console-output-row');
       expect(rows.length).toBe(0);
     });
+
+    it('should render Gherkin banner for gherkin tests', () => {
+      const gherkinTest: Test = {
+        name: 'Addition of two numbers',
+        file: 'features/calculator.feature',
+        path: ['Calculator'],
+        executions: [
+          {
+            timestamp: '2023-01-01T00:00:00Z',
+            status: 'PASSED',
+            durationMs: 50,
+            consoleOutput: 'Given a calculator\nWhen I add 5 and 7\nThen the result is 12',
+          },
+        ],
+      };
+      fixture.componentRef.setInput('test', gherkinTest);
+      fixture.detectChanges();
+
+      const banner = fixture.nativeElement.querySelector('.gherkin-banner');
+      expect(banner).toBeTruthy();
+      expect(banner.textContent).toContain('Gherkin BDD Scenario');
+    });
+
+    it('should render structured Gherkin steps when console output has steps', () => {
+      const gherkinTest: Test = {
+        name: 'Addition of two numbers',
+        file: 'features/calculator.feature',
+        path: ['Calculator'],
+        executions: [
+          {
+            timestamp: '2023-01-01T00:00:00Z',
+            status: 'PASSED',
+            durationMs: 50,
+            consoleOutput: 'Given I have a calculator\nWhen I add 5 and 7\nThen the result is 12',
+          },
+        ],
+      };
+      fixture.componentRef.setInput('test', gherkinTest);
+      component.toggleConsoleOutput('2023-01-01T00:00:00Z');
+      fixture.detectChanges();
+
+      const stepsList = fixture.nativeElement.querySelector('.gherkin-steps-list');
+      expect(stepsList).toBeTruthy();
+      expect(stepsList.textContent).toContain('Given');
+      expect(stepsList.textContent).toContain('I have a calculator');
+    });
   });
 });

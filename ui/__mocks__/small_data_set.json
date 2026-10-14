@@ -1,165 +1,138 @@
 {
-  "version": 1,
-  "timestamp": "2026-01-08T10:53:03.326Z",
+  "version": 2,
+  "timestamp": "2026-08-18 09:28:27.825740600 UTC",
   "tests": [
     {
-      "name": "should initialize #0",
-      "path": "/src/app/components/navbar",
-      "executions": [
-        {
-          "timestamp": "2026-01-08T10:53:03.326Z",
-          "status": "PASSED",
-          "durationMs": 641
-        },
-        {
-          "timestamp": "2026-01-07T09:20:00.000Z",
-          "status": "FAILED",
-          "durationMs": 820,
-          "consoleOutput": "Error: something went wrong\nError: something went wrong\nError: something went wrong\nError: something went wrong\nError: something went wrong\nError: something went wrong\nError: something went wrong\nError: something went wrong\nError: something went wrong\nError: something went wrong\nError: something went wrong\nError: something went wrong\nError: something went wrong\nError: something went wrong\nError: something went wrong\nError: something went wrong\nError: something went wrong\nError: something went wrong\nError: something went wrong\nError: something went wrong\nError: something went wrong\nError: something went wrong\nError: something went wrong\nError: something went wrong\nError: something went wrong\nError: something went wrong\n"
-        },
-        {
-          "timestamp": "2026-01-06T08:10:00.000Z",
-          "status": "PASSED",
-          "durationMs": 610
-        }
-      ],
-      "tags": ["UI", "Navbar"]
-    },
-    {
-      "name": "should render #1",
-      "path": "/src/app/components/test-tree",
-      "executions": [
-        {
-          "timestamp": "2026-01-08T10:53:03.326Z",
-          "status": "PASSED",
-          "durationMs": 532
-        },
-        {
-          "timestamp": "2026-01-07T09:20:00.000Z",
-          "status": "PASSED",
-          "durationMs": 480
-        }
-      ],
-      "tags": ["UI", "Tree"]
-    },
-    {
-      "name": "should handle click #2",
-      "path": "/src/app/components/test-tree/utils",
-      "executions": [
-        {
-          "timestamp": "2026-01-08T10:53:03.326Z",
-          "status": "PASSED",
-          "durationMs": 999
-        }
-      ],
-      "tags": ["UI", "Tree", "Utils"]
-    },
-    {
-      "name": "should validate #3",
-      "path": "/src/app/components/modal/unit",
-      "executions": [
-        {
-          "timestamp": "2026-01-08T10:53:03.326Z",
-          "status": "PASSED",
-          "durationMs": 4920
-        }
-      ],
-      "tags": ["UI", "Modal", "Unit"]
-    },
-    {
-      "name": "should submit #4",
-      "path": "/src/app/components/modal/integration",
-      "executions": [
-        {
-          "timestamp": "2026-01-08T10:53:03.326Z",
-          "status": "PASSED",
-          "durationMs": 2764
-        }
-      ],
-      "tags": ["UI", "Modal", "Integration"]
-    },
-    {
-      "name": "should complete the full user journey",
-      "path": "/src/app/e2e/user-journey",
-      "executions": [
-        {
-          "timestamp": "2026-01-08T10:53:03.326Z",
-          "status": "PASSED",
-          "durationMs": 15000
-        },
-        {
-          "timestamp": "2026-01-07T09:20:00.000Z",
-          "status": "ERROR",
-          "durationMs": 30000
-        },
-        {
-          "timestamp": "2026-01-06T08:10:00.000Z",
-          "status": "PASSED",
-          "durationMs": 14200
-        },
-        {
-          "timestamp": "2026-01-05T07:05:00.000Z",
-          "status": "SKIPPED",
-          "durationMs": 0
-        }
-      ],
-      "tags": ["end-to-end", "critical"]
-    },
-    {
-      "name": "should handle payment processing",
-      "path": "/src/app/e2e/payment",
-      "executions": [
-        {
-          "timestamp": "2026-01-08T10:53:03.326Z",
-          "status": "FAILED",
-          "durationMs": 8500
-        },
-        {
-          "timestamp": "2026-01-07T09:20:00.000Z",
-          "status": "FAILED",
-          "durationMs": 9100
-        },
-        {
-          "timestamp": "2026-01-06T08:10:00.000Z",
-          "status": "PASSED",
-          "durationMs": 7800
-        }
-      ],
-      "tags": ["end-to-end", "payment"]
-    },
-    {
       "name": "Addition of two numbers",
-      "file": "features/calculator.feature",
-      "path": [
-        "Calculator",
-        "Arithmetic operations"
-      ],
+      "file": "features/cucumber.feature",
+      "path": ["com.testprism.CucumberTest"],
       "executions": [
-        {
-          "timestamp": "2026-01-08T10:53:03.326Z",
-          "status": "PASSED",
-          "durationMs": 52,
-          "consoleOutput": "Feature: Calculator\n\n  Rule: Arithmetic operations\n\n  Background:\n    Given I have a calculator\n\n  Scenario: Addition of two numbers\n    When I add 5 and 7\n    Then the result should be 12"
-        }
-      ],
-      "tags": ["@smoke", "calculator"]
+        { "timestamp": "2026-08-18T09:14:36.121Z", "status": "PASSED", "durationMs": 100 }
+      ]
     },
     {
-      "name": "Calculate discounts based on membership tier",
-      "file": "features/checkout.feature",
-      "path": [
-        "Checkout",
-        "Discount Rules"
-      ],
+      "name": "Subtraction of two numbers",
+      "file": "features/cucumber.feature",
+      "path": ["com.testprism.CucumberTest"],
+      "executions": [
+        { "timestamp": "2026-08-18T09:14:36.121Z", "status": "PASSED", "durationMs": 3 }
+      ]
+    },
+    {
+      "name": "This is a test with a custom display name that should appear in test reports",
+      "path": ["com.testprism.DisplayNameTest"],
+      "executions": [
+        { "timestamp": "2026-08-18T09:14:36.282Z", "status": "PASSED", "durationMs": 14 }
+      ]
+    },
+    {
+      "name": "testFailed()",
+      "path": ["com.testprism.FailedTest"],
       "executions": [
         {
-          "timestamp": "2026-01-08T10:53:03.326Z",
-          "status": "PASSED",
-          "durationMs": 115,
-          "consoleOutput": "Feature: Checkout\n\n  Rule: Discount Rules\n\n  Scenario Outline: Calculate discounts based on membership tier\n    Given user is a <tier> member\n    When purchasing items totaling <amount>\n    Then discount applied should be <discount>\n\n  Examples:\n    | tier     | amount | discount |\n    | Gold     | 100    | 20       |\n    | Silver   | 100    | 10       |\n    | Standard | 100    | 0        |"
+          "timestamp": "2026-08-18T09:14:36.299Z",
+          "status": "FAILED",
+          "durationMs": 11,
+          "message": "org.opentest4j.AssertionFailedError"
         }
-      ],
-      "tags": ["@regression", "checkout", "discounts"]
+      ]
+    },
+    {
+      "name": "deeperInnerTest()",
+      "path": ["com.testprism.NestedTests", "DeeperNestedTest", "EvenDeeperNestedTest"],
+      "executions": [
+        { "timestamp": "2026-08-18T09:14:36.316Z", "status": "PASSED", "durationMs": 1 }
+      ]
+    },
+    {
+      "name": "innerTest()",
+      "path": ["com.testprism.NestedTests", "InnerNestedTest"],
+      "executions": [
+        { "timestamp": "2026-08-18T09:14:36.319Z", "status": "PASSED", "durationMs": 1 }
+      ]
+    },
+    {
+      "name": "parentTest()",
+      "path": ["com.testprism.NestedTests"],
+      "executions": [
+        { "timestamp": "2026-08-18T09:14:36.312Z", "status": "PASSED", "durationMs": 0 }
+      ]
+    },
+    {
+      "name": "[1] one",
+      "path": ["com.testprism.ParameterizedTests"],
+      "executions": [
+        { "timestamp": "2026-08-18T09:14:36.365Z", "status": "PASSED", "durationMs": 10 }
+      ]
+    },
+    {
+      "name": "[2] two",
+      "path": ["com.testprism.ParameterizedTests"],
+      "executions": [
+        {
+          "timestamp": "2026-08-18T09:14:36.365Z",
+          "status": "FAILED",
+          "durationMs": 5,
+          "message": "org.opentest4j.AssertionFailedError: Intentional failure for input: two"
+        }
+      ]
+    },
+    {
+      "name": "[3] three",
+      "path": ["com.testprism.ParameterizedTests"],
+      "executions": [
+        { "timestamp": "2026-08-18T09:14:36.365Z", "status": "PASSED", "durationMs": 1 }
+      ]
+    },
+    {
+      "name": "skippedTest()",
+      "path": ["com.testprism.SkippedTest"],
+      "executions": [
+        {
+          "timestamp": "2026-08-18T09:14:36.388Z",
+          "status": "SKIPPED",
+          "durationMs": 1,
+          "message": ""
+        }
+      ]
+    },
+    {
+      "name": "testSuccess()",
+      "path": ["com.testprism.SuccessTest"],
+      "executions": [
+        { "timestamp": "2026-08-18T09:14:36.391Z", "status": "PASSED", "durationMs": 1 }
+      ]
+    },
+    {
+      "name": "successTest()",
+      "path": ["com.testprism.TestWithMultipleTypes"],
+      "executions": [
+        { "timestamp": "2026-08-18T09:14:36.396Z", "status": "PASSED", "durationMs": 1 }
+      ]
+    },
+    {
+      "name": "skippedTest()",
+      "path": ["com.testprism.TestWithMultipleTypes"],
+      "executions": [
+        {
+          "timestamp": "2026-08-18T09:14:36.396Z",
+          "status": "SKIPPED",
+          "durationMs": 0,
+          "message": ""
+        }
+      ]
+    },
+    {
+      "name": "failedTest()",
+      "path": ["com.testprism.TestWithMultipleTypes"],
+      "executions": [
+        {
+          "timestamp": "2026-08-18T09:14:36.396Z",
+          "status": "FAILED",
+          "durationMs": 2,
+          "message": "org.opentest4j.AssertionFailedError"
+        }
+      ]
     }
   ]
 }

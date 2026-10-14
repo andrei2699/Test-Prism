@@ -11,6 +11,7 @@ import { HumanizeDurationPipe } from '../../../../pipes/humanize-duration.pipe';
 import { TestCountDisplayComponent } from '../test-count-display/test-count-display';
 import { TestColors } from '../../../../types/Layout';
 import { getLastExecution } from '../../../../utils/testExecutionUtils';
+import { isGherkinTest } from '../../../../utils/gherkinUtils';
 
 export interface TestTreeNode {
   id: string;
@@ -76,6 +77,14 @@ export class TestTree {
       this.testSelected.emit(node.test);
     }
   }
+
+  isGherkin = (node: TestTreeNode): boolean => isGherkinTest(node.test);
+
+  isFeatureNode = (node: TestTreeNode): boolean =>
+    node.id.endsWith('.feature') || node.name.endsWith('.feature') || node.name.startsWith('Feature:');
+
+  isRuleNode = (node: TestTreeNode): boolean =>
+    node.name.startsWith('Rule:') || node.name.startsWith('Rule ');
 
   isNodeSelected(node: TestTreeNode): boolean {
     return !!node.test && node.test === this.selectedTest();
